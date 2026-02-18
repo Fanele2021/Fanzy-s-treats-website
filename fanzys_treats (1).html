@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fanzy's Treats – Luxury Celebration Cakes | Vaal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #faf6f1;
+    --blush: #f2ddd5;
+    --rose: #c9a09a;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --deep: #4a3728;
+    --text: #6b4f40;
+    --soft: #f7f0eb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,246,241,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text); text-decoration: none; font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 1.6rem; border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none; font-weight: 400;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 5rem;
+  }
+
+  .hero-text {
+    padding: 6rem 4rem 6rem 6rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--deep); margin-bottom: 1.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+
+  .hero-sub {
+    font-size: 0.95rem; line-height: 1.85; font-weight: 300;
+    max-width: 420px; margin-bottom: 3rem; color: var(--text);
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+
+  .btn-primary {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2.5rem; background: var(--gold);
+    color: white; text-decoration: none; font-weight: 400;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--deep); }
+
+  .btn-ghost {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text); text-decoration: none; font-weight: 400;
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; font-size: 1rem; }
+
+  .hero-images {
+    position: relative; height: 100vh;
+    animation: fadeIn 1.2s 0.5s ease both;
+  }
+
+  .hero-img-main {
+    position: absolute; top: 8%; right: 4rem;
+    width: 62%; height: 80%;
+    object-fit: cover;
+    box-shadow: 0 30px 80px rgba(74,55,40,0.18);
+  }
+
+  .hero-img-accent {
+    position: absolute; bottom: 8%; left: 0;
+    width: 42%; height: 52%;
+    object-fit: cover;
+    box-shadow: 0 20px 60px rgba(74,55,40,0.15);
+    border: 6px solid var(--cream);
+  }
+
+  .hero-badge {
+    position: absolute; bottom: 16%; right: 2rem;
+    width: 110px; height: 110px;
+    background: var(--gold); color: white;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    animation: rotate 20s linear infinite;
+  }
+  .hero-badge .badge-num { font-size: 2rem; font-weight: 500; line-height: 1; }
+  .hero-badge .badge-txt { font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--deep); color: var(--gold-light);
+    padding: 1rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: scroll 20s linear infinite;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+  .marquee-track span { white-space: nowrap; }
+  .marquee-track .dot { color: var(--rose); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 7rem 6rem; }
+
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--deep); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--soft); }
+
+  .services-header { text-align: center; margin-bottom: 5rem; }
+  .services-header .section-label { justify-content: center; }
+  .services-header .section-label::before { display: none; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .service-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4;
+  }
+
+  .service-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .service-card:hover img { transform: scale(1.06); }
+
+  .service-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(74,55,40,0.85) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2.5rem 2rem;
+  }
+
+  .service-tag {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.4rem;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400; color: white; line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.6;
+    font-weight: 300; max-width: 280px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center;
+  }
+
+  .about-images {
+    position: relative;
+  }
+  .about-img-main {
+    width: 80%; aspect-ratio: 3/4; object-fit: cover;
+    display: block; margin-left: auto;
+    box-shadow: 0 25px 70px rgba(74,55,40,0.14);
+  }
+  .about-img-sm {
+    position: absolute; left: 0; bottom: -3rem;
+    width: 50%; aspect-ratio: 1; object-fit: cover;
+    border: 6px solid var(--cream);
+    box-shadow: 0 15px 50px rgba(74,55,40,0.12);
+  }
+
+  .about-text { padding-right: 2rem; }
+  .about-text .section-title { margin-bottom: 2rem; }
+  .about-text p { font-size: 0.95rem; line-height: 1.9; font-weight: 300; margin-bottom: 1.5rem; }
+
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,169,110,0.25);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text); margin-top: 0.4rem;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--deep); padding: 7rem 4rem; }
+  #gallery .section-label { color: var(--gold-light); }
+  #gallery .section-title { color: white; }
+  #gallery .section-title em { color: var(--rose); }
+
+  .gallery-header { margin-bottom: 4rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: 2px;
+  }
+
+  .gallery-item { overflow: hidden; position: relative; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--blush); }
+  .process-header { text-align: center; margin-bottom: 5rem; }
+  .process-header .section-label { justify-content: center; }
+  .process-header .section-label::before { display: none; }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute; top: 2.4rem; left: 10%; right: 10%;
+    height: 1px; background: rgba(201,169,110,0.4);
+  }
+
+  .process-step { text-align: center; padding: 0 2rem; }
+  .step-num {
+    width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: white; border: 1px solid rgba(201,169,110,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; color: var(--gold);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--deep);
+    margin-bottom: 0.8rem;
+  }
+  .step-desc { font-size: 0.84rem; line-height: 1.7; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+
+  .contact-left {
+    background: var(--deep); color: white;
+    padding: 7rem 5rem;
+  }
+  .contact-left .section-label { color: var(--gold-light); }
+  .contact-left .section-title { color: white; margin-bottom: 2rem; }
+  .contact-left p { font-size: 0.9rem; line-height: 1.85; opacity: 0.8; margin-bottom: 3rem; font-weight: 300; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon {
+    width: 2.5rem; height: 2.5rem; border: 1px solid rgba(201,169,110,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; color: var(--gold-light);
+  }
+  .contact-item-text { font-size: 0.85rem; line-height: 1.6; opacity: 0.85; font-weight: 300; }
+  .contact-item-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.2rem; }
+
+  .contact-right { background: var(--soft); padding: 7rem 5rem; }
+  .contact-right .section-title { margin-bottom: 3rem; }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.9rem 1rem;
+    background: white; border: 1px solid rgba(201,169,110,0.25);
+    font-family: 'Jost', sans-serif; font-size: 0.9rem; color: var(--text);
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #2a1f17; color: rgba(255,255,255,0.5);
+    padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: white; font-weight: 400;
+  }
+  .footer-logo span { color: var(--gold); font-style: italic; }
+  footer p { font-size: 0.75rem; letter-spacing: 0.05em; }
+  .footer-social { display: flex; gap: 1.2rem; }
+  .footer-social a {
+    width: 2.2rem; height: 2.2rem; border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-images { height: 60vw; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 4rem; }
+    #contact { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .process-steps::before { display: none; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Fanzy's <span>Treats</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Artisan Cake Studio · Vaal</div>
+    <h1 class="hero-title">
+      Every Cake,<br>
+      A <em>Masterpiece</em><br>
+      of Sweetness
+    </h1>
+    <p class="hero-sub">
+      Handcrafted celebration cakes made with love in the Vaal. From breathtaking wedding tiers to whimsical birthday creations — we turn your sweetest moments into edible art.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Order a Cake</a>
+      <a href="#gallery" class="btn-ghost">View Gallery</a>
+    </div>
+  </div>
+  <div class="hero-images">
+    <img class="hero-img-main" src="ChatGPT_Image_Feb_18__2026__02_01_59_PM.png" alt="Wedding cake">
+    <img class="hero-img-accent" src="Elegante_verjaardagstaart_met_roosarrangement__1_.png" alt="Birthday cake">
+    <div class="hero-badge">
+      <span class="badge-num">✦</span>
+      <span class="badge-txt">Luxury<br>Cakes</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Wedding Cakes</span><span class="dot">✦</span>
+    <span>Birthday Celebrations</span><span class="dot">✦</span>
+    <span>Themed Creations</span><span class="dot">✦</span>
+    <span>Custom Cookies</span><span class="dot">✦</span>
+    <span>Vaal's Premier Cake Studio</span><span class="dot">✦</span>
+    <span>Baked with Love</span><span class="dot">✦</span>
+    <span>Wedding Cakes</span><span class="dot">✦</span>
+    <span>Birthday Celebrations</span><span class="dot">✦</span>
+    <span>Themed Creations</span><span class="dot">✦</span>
+    <span>Custom Cookies</span><span class="dot">✦</span>
+    <span>Vaal's Premier Cake Studio</span><span class="dot">✦</span>
+    <span>Baked with Love</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Create</div>
+    <h2 class="section-title">Our <em>Specialties</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <img src="ChatGPT_Image_Feb_18__2026__02_01_59_PM.png" alt="Wedding Cakes">
+      <div class="service-overlay">
+        <div class="service-tag">01 · Occasion</div>
+        <div class="service-name">Wedding Cakes</div>
+        <div class="service-desc">Elegant multi-tier designs adorned with florals, gold accents, and bespoke monograms for your perfect day.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="Elegante_verjaardagstaart_met_roosarrangement__1_.png" alt="Birthday Cakes">
+      <div class="service-overlay">
+        <div class="service-tag">02 · Celebration</div>
+        <div class="service-name">Birthday Cakes</div>
+        <div class="service-desc">From delicate butterfly sheets to floral buttercream towers — every birthday deserves a showstopper.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="IMG_20260210_082507.png" alt="Themed Cakes">
+      <div class="service-overlay">
+        <div class="service-tag">03 · Custom</div>
+        <div class="service-name">Themed &amp; Cookies</div>
+        <div class="service-desc">Fully customised themed cakes and handcrafted cookies — designed around your story, colours, and vision.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-images reveal">
+    <img class="about-img-main" src="Elegante_verjaardagstaart_met_roosarrangement__1_.png" alt="Fanzy's Treats cake">
+    <img class="about-img-sm" src="ChatGPT_Image_Feb_13__2026__02_35_24_PM.png" alt="Cupcakes">
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">Made with <em>Passion</em>,<br>Served with Love</h2>
+    <p>Fanzy's Treats was born from a simple belief: that every celebration deserves a cake as extraordinary as the moment itself. Based in the heart of the Vaal, we pour artistry and warmth into every creation.</p>
+    <p>From intimate birthday smash cakes to grand multi-tier wedding masterpieces, each order is crafted individually — never mass-produced. We work closely with you to ensure every detail reflects your vision, personality, and taste.</p>
+    <p style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic;">"A cake isn't just dessert — it's the centrepiece of your most cherished memory."</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Cakes Created</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Customer Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Custom Made</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Our <em>Creations</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="ChatGPT_Image_Feb_18__2026__02_01_59_PM.png" alt="Wedding cake"></div>
+    <div class="gallery-item"><img src="Elegante_verjaardagstaart_met_roosarrangement__1_.png" alt="Birthday cake"></div>
+    <div class="gallery-item"><img src="IMG_20260210_082507.png" alt="Kids birthday cake"></div>
+    <div class="gallery-item"><img src="ChatGPT_Image_Feb_12__2026__08_51_16_AM.png" alt="Butterfly cake"></div>
+    <div class="gallery-item"><img src="ChatGPT_Image_Feb_13__2026__02_35_24_PM.png" alt="Birthday box"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Your Cake, <em>Your Way</em></h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Enquire</div>
+      <div class="step-desc">Reach out with your event date, style ideas, and guest count. We'll guide you from the start.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Design</div>
+      <div class="step-desc">We collaborate on flavours, tiers, colours and décor until every detail feels perfectly you.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Create</div>
+      <div class="step-desc">Your cake is handcrafted fresh using quality ingredients and finished with meticulous care.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Deliver</div>
+      <div class="step-desc">Your creation is delivered or collected within the Vaal — fresh, beautiful and ready to celebrate.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding: 0;">
+  <div class="contact-left">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Create<br><em>Together</em></h2>
+    <p>We'd love to be part of your special moment. Reach out to discuss your dream cake and we'll make it a reality.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Location</div>
+          Vaal Area, Gauteng, South Africa
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">WhatsApp / Call</div>
+          Available on request
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Instagram</div>
+          @fanzystreats
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Orders</div>
+          Book at least 2 weeks in advance
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="section-label">Place an Order</div>
+    <h2 class="section-title">Request a <em>Quote</em></h2>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="tel" placeholder="WhatsApp number">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Event Type</label>
+        <select required>
+          <option value="" disabled selected>Select occasion</option>
+          <option>Wedding Cake</option>
+          <option>Birthday Cake</option>
+          <option>Themed Cake</option>
+          <option>Cupcakes / Mini Cakes</option>
+          <option>Custom Cookies</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <input type="number" placeholder="e.g. 50">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tell Us Your Vision</label>
+        <textarea placeholder="Colours, theme, flavour preferences, any inspiration images..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer; font-family:'Jost',sans-serif;">
+        Send Enquiry
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fanzy's <span>Treats</span></div>
+  <p>© 2026 Fanzy's Treats · Vaal, Gauteng · All rights reserved</p>
+  <div class="footer-social">
+    <a href="#" title="Instagram">IG</a>
+    <a href="#" title="Facebook">FB</a>
+    <a href="#" title="WhatsApp">WA</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Enquiry Sent ✦';
+    btn.style.background = '#4a3728';
+    setTimeout(() => { btn.textContent = 'Send Enquiry'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.1}s`;
+  });
+</script>
+</body>
+</html>
